@@ -1,0 +1,116 @@
+{
+    "1": {
+        "id_porta": 1,
+        "status": "Devolucao",
+        "apto": "1002",
+        "codigo_acesso": "96753",
+        "detalhes": {
+            "item": "Livro",
+            "data": "27/05/2026 03:50"
+        }
+    },
+    "2": {
+        "id_porta": 2,
+        "status": "Entrega",
+        "apto": "1001",
+        "codigo_acesso": "8415",
+        "detalhes": {
+            "loja": "Mercado Livre",
+            "tamanho": "G",
+            "peso": "Pesado",
+            "delicado": true,
+            "data": "27/05/2026 03:47"
+        }
+    },
+    "3": {
+        "id_porta": 3,
+        "status": "Livre",
+        "apto": null,
+        "codigo_acesso": null,
+        "detalhes": {}
+    },
+    "4": {
+        "id_porta": 4,
+        "status": "Livre",
+        "apto": null,
+        "codigo_acesso": null,
+        "detalhes": {}
+    },
+    "5": {
+        "id_porta": 5,
+        "status": "Livre",
+        "apto": null,
+        "codigo_acesso": null,
+        "detalhes": {}
+    },
+    "6": {
+        "id_porta": 6,
+        "status": "Livre",
+        "apto": null,
+        "codigo_acesso": null,
+        "detalhes": {}
+    },
+    "7": {
+        "id_porta": 7,
+        "status": "Livre",
+        "apto": null,
+        "codigo_acesso": null,
+        "detalhes": {}
+    },
+    "8": {
+        "id_porta": 8,
+        "status": "Livre",
+        "apto": null,
+        "codigo_acesso": null,
+        "detalhes": {}
+    },
+    "9": {
+        "id_porta": 9,
+        "status": "Livre",
+        "apto": null,
+        "codigo_acesso": null,
+        "detalhes": {}
+    },
+    "10": {
+        "id_porta": 10,
+        "status": "Livre",
+        "apto": null,
+        "codigo_acesso": null,
+        "detalhes": {}
+    },
+    "11": {
+        "id_porta": 11,
+        "status": "Livre",
+        "apto": null,
+        "codigo_acesso": null,
+        "detalhes": {}
+    },
+    "12": {
+        "id_porta": 12,
+        "status": "Livre",
+        "apto": null,
+        "codigo_acesso": null,
+        "detalhes": {}
+    },
+    "13": {
+        "id_porta": 13,
+        "status": "Livre",
+        "apto": null,
+        "codigo_acesso": null,
+        "detalhes": {}
+    },
+    "14": {
+        "id_porta": 14,
+        "status": "Livre",
+        "apto": null,
+        "codigo_acesso": null,
+        "detalhes": {}
+    },
+    "15": {
+        "id_porta": 15,
+        "status": "Livre",
+        "apto": null,
+        "codigo_acesso": null,
+        "detalhes": {}
+    }
+}

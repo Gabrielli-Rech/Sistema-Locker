@@ -1,0 +1,20 @@
+{
+    "sindico": {
+        "nome": "Bob",
+        "senha": "123"
+    },
+    "moradores": {
+        "1002": {
+            "apto": "1002",
+            "nome": "Gabrielli Rech dos Reis",
+            "telefone": "51989525730",
+            "senha": "1234"
+        },
+        "1001": {
+            "apto": "1001",
+            "nome": "Bob ",
+            "telefone": "51989535432",
+            "senha": "12345"
+        }
+    }
+}

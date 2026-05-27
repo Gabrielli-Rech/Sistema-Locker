@@ -1,0 +1,105 @@
+/* ==========================================
+   VARIÁVEIS GLOBAIS (TEMA)
+   ========================================== */
+:root {
+    --bg-color: #f4f7f6;
+    --card-bg: #ffffff;
+    --text-main: #2c3e50;
+    --shadow-base: 0 4px 6px rgba(0,0,0,0.05);
+    --shadow-hover: 0 10px 20px rgba(0,0,0,0.1);
+    --radius-md: 12px;
+    --radius-lg: 20px;
+    --transition: all 0.3s ease;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* ==========================================
+   CAMADAS E CARDS (LAYOUT)
+   ========================================== */
+.layer-card {
+    background: var(--card-bg);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-base);
+    border: none;
+    padding: 2rem;
+}
+
+/* ==========================================
+   MENU PRINCIPAL (BOTÕES)
+   ========================================== */
+.menu-btn {
+    background: var(--card-bg);
+    height: 160px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-base);
+    text-decoration: none;
+    color: var(--text-main);
+    font-weight: 600;
+    font-size: 1.1rem;
+    transition: var(--transition);
+    border: 1px solid transparent;
+}
+
+.menu-btn:hover:not(.disabled) {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-hover);
+    border-color: #0d6efd;
+    color: #0d6efd;
+}
+
+.menu-btn.disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    background-color: #e9ecef;
+}
+
+.menu-icon {
+    font-size: 2.8rem;
+    margin-bottom: 10px;
+}
+
+/* ==========================================
+   MAPA DOS LOCKERS (SÍNDICO)
+   ========================================== */
+.locker-box {
+    height: 130px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border-radius: var(--radius-md);
+    font-weight: bold;
+    box-shadow: var(--shadow-base);
+    transition: var(--transition);
+}
+
+.locker-box:hover {
+    transform: scale(1.03);
+}
+
+/* Cores de Status com Borda Lateral (Design System) */
+.status-Livre { 
+    background-color: #e8f5e9; 
+    color: #2e7d32; 
+    border-left: 6px solid #4caf50; 
+}
+.status-Entrega { 
+    background-color: #ffebee; 
+    color: #c62828; 
+    border-left: 6px solid #f44336; 
+}
+.status-Devolucao { 
+    background-color: #fff8e1; 
+    color: #f57f17; 
+    border-left: 6px solid #ffeb3b; 
+}

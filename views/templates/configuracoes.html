@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Locker System - Meu Perfil</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <div class="container mt-4" style="max-width: 800px;">
+        <div class="d-flex justify-content-between mb-4">
+            <a href="/" class="btn btn-outline-secondary">&larr; Voltar</a>
+            {% if session.get('logged_in') %}
+            <a href="/logout" class="btn btn-danger">Sair da Sessão</a>
+            {% endif %}
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}{% for category, msg in messages %}
+        <div class="alert alert-{{ category }}">{{ msg }}</div>
+        {% endfor %}{% endif %}
+        {% endwith %}
+
+        {% if not session.get('logged_in') %}
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <div class="layer-card h-100">
+                    <h5 class="fw-bold mb-3 text-primary">Login Morador</h5>
+                    <form method="POST">
+                        <input type="hidden" name="fazer_login" value="1">
+                        <input type="hidden" name="tipo_login" value="morador">
+                        <input type="number" name="apto" class="form-control mb-2" placeholder="Apto" required min="1">
+                        <input type="password" name="senha" class="form-control mb-3" placeholder="Senha" required>
+                        <button type="submit" class="btn btn-primary w-100 fw-bold">Acessar Perfil</button>
+                    </form>
+                </div>
+            </div>
+            <div class="col-md-6 mb-3">
+                <div class="layer-card h-100">
+                    <h5 class="fw-bold mb-3 text-dark">Login Síndico</h5>
+                    <form method="POST">
+                        <input type="hidden" name="fazer_login" value="1">
+                        <input type="hidden" name="tipo_login" value="sindico">
+                        <input type="password" name="senha_master" class="form-control mb-3" placeholder="Senha Master"
+                            required>
+                        <button type="submit" class="btn btn-dark w-100 fw-bold">Acessar Admin</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        {% else %}
+        <div class="layer-card mb-4">
+            <h3 class="fw-bold text-center mb-4">⚙️ Painel de Edição (CRUD)</h3>
+
+            {% if session.get('is_sindico') %}
+            <h5 class="mb-3">Base de Moradores</h5>
+            <div class="table-responsive mb-5">
+                <table class="table table-bordered align-middle text-center">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Apto</th>
+                            <th>Nome</th>
+                            <th>Telefone</th>
+                            <th>Senha</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for apto, m in moradores.items() %}
+                        <tr>
+                            <form method="POST">
+                                <input type="hidden" name="apto" value="{{ m.apto }}">
+                                <td><strong>{{ m.apto }}</strong></td>
+                                <td><input type="text" class="form-control form-control-sm" name="nome"
+                                        value="{{ m.nome }}" required></td>
+                                <td><input type="text" class="form-control form-control-sm" name="telefone"
+                                        value="{{ m.telefone }}" required></td>
+                                <td><input type="text" class="form-control form-control-sm" name="senha"
+                                        value="{{ m.senha }}" required></td>
+                                <td>
+                                    <div class="d-flex gap-1 justify-content-center">
+                                        <button type="submit" name="acao_crud" value="atualizar_morador"
+                                            class="btn btn-sm btn-success">Salvar</button>
+                                        <button type="submit" name="acao_crud" value="deletar_morador"
+                                            class="btn btn-sm btn-danger">Excluir</button>
+                                    </div>
+                                </td>
+                            </form>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <h5 class="mb-3 border-top pt-4">Segurança Master</h5>
+            <form method="POST" class="row g-2">
+                <div class="col-md-5"><input type="password" class="form-control" name="senha_atual"
+                        placeholder="Senha Atual" required></div>
+                <div class="col-md-5"><input type="password" class="form-control" name="nova_senha"
+                        placeholder="Nova Senha Master" required></div>
+                <div class="col-md-2"><button type="submit" name="acao_crud" value="atualizar_sindico"
+                        class="btn btn-dark w-100">Alterar</button></div>
+            </form>
+
+            {% else %}
+            <h5 class="mb-3 text-primary">Meus Dados Cadastrais</h5>
+            <form method="POST">
+                <input type="hidden" name="apto" value="{{ session.get('apto') }}">
+                <div class="mb-3"><label class="fw-bold text-muted">Apto</label><input type="text" class="form-control"
+                        value="{{ meu_cadastro.apto }}" disabled></div>
+                <div class="mb-3"><label class="fw-bold text-muted">Nome</label><input type="text" class="form-control"
+                        name="nome" value="{{ meu_cadastro.nome }}" required></div>
+                <div class="mb-3"><label class="fw-bold text-muted">Telefone</label><input type="text"
+                        class="form-control" name="telefone" value="{{ meu_cadastro.telefone }}" required></div>
+                <div class="mb-4"><label class="fw-bold text-muted">Senha de Acesso</label><input type="text"
+                        class="form-control" name="senha" value="{{ meu_cadastro.senha }}" required></div>
+
+                <div class="d-flex gap-2">
+                    <button type="submit" name="acao_crud" value="atualizar_morador"
+                        class="btn btn-success flex-grow-1 fw-bold">Salvar Alterações</button>
+                    <button type="submit" name="acao_crud" value="deletar_morador"
+                        class="btn btn-outline-danger fw-bold"
+                        onclick="return confirm('Tem certeza? Isso apagará sua conta e fará logoff.');">Excluir
+                        Conta</button>
+                </div>
+            </form>
+            <hr class="my-5">
+                <h5 class="mb-3 text-info fw-bold">Minhas Encomendas Pendentes</h5>
+                
+                {% if pacotes_pendentes %}
+                    <div class="table-responsive">
+                        <table class="table table-bordered text-center align-middle bg-white shadow-sm">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Porta</th>
+                                    <th>Remetente</th>
+                                    <th>Prazo Limite</th>
+                                    <th>PIN de Retirada</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for pacote in pacotes_pendentes %}
+                                <tr>
+                                    <td><strong>{{ "%02d"|format(pacote.id_porta) }}</strong></td>
+                                    <td>{{ pacote.detalhes.loja }}</td>
+                                    <td class="text-danger fw-bold">{{ pacote.detalhes.prazo }}</td>
+                                    <td><span class="badge bg-success fs-5 px-3 py-2">{{ pacote.codigo_acesso }}</span></td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <div class="alert alert-light border text-muted">
+                        Você não tem pacotes aguardando retirada no momento.
+                    </div>
+                {% endif %}
+            {% endif %}
+        </div>
+        {% endif %}
+    </div>
+</body>
+
+</html>

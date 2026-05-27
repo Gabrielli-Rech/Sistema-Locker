@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Locker System - Entrega</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container mt-4" style="max-width: 600px;">
+        <a href="/" class="btn btn-outline-secondary mb-4">&larr; Voltar ao Menu</a>
+
+        <div class="layer-card">
+            <h3 class="fw-bold mb-4 text-center">📦 Registrar Nova Entrega</h3>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+            {% for category, message in messages %}
+            <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+            {% endfor %}
+            {% endif %}
+            {% endwith %}
+
+            <form method="POST" action="/entrega">
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Apartamento Destino *</label>
+                    <input type="number" class="form-control" name="apto" required min="1" placeholder="Ex: 101">
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Loja / Remetente</label>
+                    <input type="text" class="form-control" name="loja" placeholder="Ex: Mercado Livre">
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-bold">Tamanho *</label>
+                        <select class="form-select" name="tamanho" required>
+                            <option value="P">Pequeno</option>
+                            <option value="M">Médio</option>
+                            <option value="G">Grande</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-bold">Peso *</label>
+                        <select class="form-select" name="peso" required>
+                            <option value="Leve">Leve</option>
+                            <option value="Médio">Médio</option>
+                            <option value="Pesado">Pesado</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-check mb-4 mt-2">
+                    <input class="form-check-input" type="checkbox" name="delicado" value="S" id="checkDelicado">
+                    <label class="form-check-label fw-bold text-danger" for="checkDelicado">
+                        ⚠️ O pacote é frágil / delicado
+                    </label>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100 py-2 fs-5 fw-bold">Destrancar Locker</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
