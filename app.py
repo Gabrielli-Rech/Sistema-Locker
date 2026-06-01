@@ -136,10 +136,10 @@ def tela_configuracoes():
     if not session.get('is_sindico') and session.get('apto'):
         pacotes_pendentes = locker_ctrl.buscar_pacotes_apto(session.get('apto'))
     
-    return render_template('configuracoes.html', 
-                           moradores=moradores_db, 
-                           meu_cadastro=meu_cadastro, 
-                           pacotes_pendentes=pacotes_pendentes)
+    return render_template('configuracoes.html',
+                        moradores=moradores_db,
+                        meu_cadastro=meu_cadastro,
+                        pacotes_pendentes=pacotes_pendentes)
 
 # ==========================================
 # ROTAS NORMAIS (Entrega, Retirada, Devolucoes)
